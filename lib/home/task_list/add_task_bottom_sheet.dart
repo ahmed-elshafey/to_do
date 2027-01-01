@@ -126,7 +126,7 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
     if(formKey.currentState?.validate() == true){
       /// add task
       /// step 1 create object from type task
-      Task task = Task(title: title, description: description, dateTime: selectedDate, isDone: true);
+      Task task = Task(title: title, description: description, dateTime: selectedDate, isDone: false);
       /// step 2 add task to firebase
       /// use time out due to future function
       var userProvider = Provider.of<UserProvider>(context,listen: false);
