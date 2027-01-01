@@ -48,4 +48,10 @@ class FirebaseUtils {
     return querySnapshot.data();
   }
 
+
+  static Future<void> updateTaskInFireStore(Task task, String uId) {
+    return getTasksCollection(uId)
+        .doc(task.id)
+        .update(task.toFireStore());
+  }
 }

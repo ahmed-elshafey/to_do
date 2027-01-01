@@ -8,6 +8,8 @@ import 'package:to_do/providers/app_config_provider.dart';
 import '../../providers/user_provider.dart';
 import '../app_colors.dart';
 import '../model/task.dart';
+import 'edit_task_bottom_sheet.dart';
+
 
 class TaskListItem extends StatefulWidget {
   final Task task;
@@ -56,7 +58,23 @@ class _TaskListItemState extends State<TaskListItem> {
             ),
           ],
         ),
-        child: Container(
+        /// edit task
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              builder: (context) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).viewInsets.bottom,
+                  ),
+                  child: EditTaskBottomSheet(task: task),
+                );
+              },
+            );
+          },child: Container(
           padding: EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: AppColors.whiteColor,
@@ -119,6 +137,7 @@ class _TaskListItemState extends State<TaskListItem> {
           ),
         ),
       ),
+    ),
     );
   }
 }
